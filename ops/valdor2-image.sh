@@ -10,8 +10,14 @@ case "$OWNER" in ''|*[!a-z0-9-]*) echo "사용법: sudo valdor2-image <커밋 7�
 ROOT="${V2_ROOT:-/volume1/docker/valdor2}"; LOG="${V2_LOG:-/volume1/docker/ops_logs/valdor2}"
 P="${V2_FROM:-https://$OWNER.github.io/valdor2-web/ops}"; IMG="ghcr.io/$OWNER/valdor2-server:sha-$SHA"; N="valdor2-server-$SHA.tgz"
 if docker image inspect "$IMG" >/dev/null 2>&1; then exit 0; fi
-PACK=
-for f in "$ROOT/in/$N" "${V2_DROP:-/volume1/Taildrop}/$N" /volume[0-9]*/Taildrop/"$N"; do if [ -f "$f" ]; then PACK="$f"; break; fi; done
+PACK=; TS=$(command -v tailscale || echo /usr/local/bin/tailscale)
+find_pack() { for f in "$ROOT/in/$N" "${V2_DROP:-/volume1/Taildrop}/$N" /volume[0-9]*/Taildrop/"$N"; do if [ -f "$f" ]; then PACK="$f"; return 0; fi; done; return 1; }
+# Taildrop 공유 폴더가 없는 NAS에서는 받은 파일이 Tailscale 안에 머문다. 꺼내야 보인다
+if ! find_pack; then
+  mkdir -p "$ROOT/in"; "$TS" file get --conflict=rename "$ROOT/in" >/dev/null 2>&1 || true
+  if [ -n "$(ls -A "$ROOT/in" 2>/dev/null)" ]; then echo "Tailscale로 받아 둔 파일을 $ROOT/in 으로 꺼냈습니다"; fi
+  find_pack || true
+fi
 if [ -z "$PACK" ]; then docker pull -q "$IMG" >/dev/null 2>&1 && exit 0; echo "PC가 보낸 묶음이 없고 ghcr.io에서도 받지 못했습니다: $N"; exit 3; fi
 
 echo "묶음을 찾았습니다: $PACK"
