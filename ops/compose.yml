@@ -1,0 +1,31 @@
+# 발도르 2.0 서버. NAS의 /volume1/docker/valdor2/deploy/docker-compose.yml이 된다. 값은 같은 폴더의 .env에서 읽는다
+# name을 지우지 않는다. 다른 게임도 deploy 폴더를 써서, 이름이 없으면 한 묶음으로 엮여 서로를 지울 수 있다
+name: valdor2
+services:
+  app:
+    image: "ghcr.io/${V2_OWNER:?.env에 V2_OWNER가 없습니다}/valdor2-server:sha-${V2_SHA:?.env에 V2_SHA가 없습니다}"
+    container_name: valdor2-app
+    init: true
+    restart: unless-stopped
+    user: "1000:1000"
+    stop_grace_period: 20s
+    # 바깥에는 열지 않는다. 바깥 길은 Tailscale Funnel이 이 주소로 넘겨 준다
+    ports:
+      - "127.0.0.1:2570:2570"
+    environment:
+      NODE_ENV: production
+      TZ: Asia/Seoul
+      HOST: 0.0.0.0
+      PORT: "2570"
+      DATA_DIR: /app/data
+      LOG_DIR: /app/logs
+      ORIGINS: "${V2_ORIGINS:?.env에 V2_ORIGINS가 없습니다}"
+      MAX_PER_ADDRESS: "${V2_MAX_PER_ADDRESS:-12}"
+    volumes:
+      - "${V2_ROOT:-/volume1/docker/valdor2}/data:/app/data"
+      - "${V2_LOG:-/volume1/docker/ops_logs/valdor2}:/app/logs"
+    # 이 NAS의 커널은 CPU 몫 나누기를 지원하지 않는다. cpu 한도를 적으면 켜지지 않는다
+    mem_limit: 768m
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "5" }
