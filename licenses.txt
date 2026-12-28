@@ -80,3 +80,86 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+================================================================
+earshot 1.0.0 (613c867)
+https://github.com/Leonxlnx/earshot
+사냥 효과음 22종. 아래의 공개 소리를 바탕으로 만든 견본과 계산음을 편집하고 겹쳤습니다.
+MIT License
+
+Copyright (c) 2026 Leon Lin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+출처 · earshot/data/resyn/CREDITS.md
+sword/swing
+"Whoosh #2" by BigSoundBank (bigsoundbank.com), https://bigsoundbank.com/whoosh-2-s0573.html, CC0 1.0 (bigsoundbank.com/licenses.html; sound page: "CC0 (public domain): Free and royalty-free")
+"Whoosh #1" by BigSoundBank (bigsoundbank.com), https://bigsoundbank.com/whoosh-1-s0572.html, CC0 1.0 (bigsoundbank.com/licenses.html; sound page: "CC0 (public domain): Free and royalty-free")
+swing/heavy
+계산으로 만든 효과음
+sword/cut
+"Sword That Cuts" by BigSoundBank (bigsoundbank.com), https://bigsoundbank.com/sword-that-cuts-s0127.html, CC0 1.0 (bigsoundbank.com/licenses.html; sound page: "CC0 (public domain): Free and royalty-free")
+punch/body
+"Punch #2" by BigSoundBank (bigsoundbank.com), https://bigsoundbank.com/punches-s0444.html, CC0 1.0 (bigsoundbank.com/licenses.html; sound page: "CC0 (public domain): Free and royalty-free")
+"Punch #5" by BigSoundBank (bigsoundbank.com), https://bigsoundbank.com/punch-5-s2460.html, CC0 1.0 (bigsoundbank.com/licenses.html; sound page: "CC0 (public domain): Free and royalty-free")
+"Punch #4" by BigSoundBank (bigsoundbank.com), https://bigsoundbank.com/punch-4-s2459.html, CC0 1.0 (bigsoundbank.com/licenses.html; sound page: "CC0 (public domain): Free and royalty-free")
+"Punch #6" by BigSoundBank (bigsoundbank.com), https://bigsoundbank.com/punch-6-s2461.html, CC0 1.0 (bigsoundbank.com/licenses.html; sound page: "CC0 (public domain): Free and royalty-free")
+"Fist Punch or kick" by rcroller, https://freesound.org/people/rcroller/sounds/424144/, CC0 1.0 (public domain)
+"Face Punch, Body Impact, 4x" by Kinoton, https://freesound.org/people/Kinoton/sounds/503277/, CC0 1.0 (public domain)
+bow/shot
+"Archery" by BigSoundBank (bigsoundbank.com), https://bigsoundbank.com/archery-s0549.html, CC0 1.0 (bigsoundbank.com/licenses.html; sound page: "CC0 (public domain): Free and royalty-free")
+arrow/hit
+"An arrow on a target" by BigSoundBank (bigsoundbank.com), https://bigsoundbank.com/an-arrow-on-a-target-s0548.html, CC0 1.0 (bigsoundbank.com/licenses.html; sound page: "CC0 (public domain): Free and royalty-free")
+"Arrow strike.mp3 (by plantmonkey)" by plantmonkey, https://freesound.org/people/plantmonkey/sounds/410751, CC0 1.0 (Openverse API license field "cc0" 1.0 for the Freesound page; preview MP3)
+"Arrow Impact 4 (by Ali_6868)" by Ali_6868, https://freesound.org/people/Ali_6868/sounds/384911, CC0 1.0 (Openverse API license field "cc0" 1.0 for the Freesound page; preview MP3)
+clash/sword
+"Sword Clash" by loudernoises, https://freesound.org/people/loudernoises/sounds/334169/, CC0 1.0 (Freesound page: "Creative Commons 0")
+ice/crack
+"Cracking ice #2" by BigSoundBank (bigsoundbank.com), https://bigsoundbank.com/cracking-ice-2-s2206.html, CC0 1.0 (bigsoundbank.com/licenses.html; sound page: "CC0 (public domain): Free and royalty-free")
+"Cracking ice #3" by BigSoundBank (bigsoundbank.com), https://bigsoundbank.com/cracking-ice-3-s2207.html, CC0 1.0 (bigsoundbank.com/licenses.html; sound page: "CC0 (public domain): Free and royalty-free")
+magic/cast
+계산으로 만든 효과음
+heal/glow
+계산으로 만든 효과음
+water/plop
+"Water Blop #1" by BigSoundBank (bigsoundbank.com), https://bigsoundbank.com/water-blop-1-s3427.html, CC0 1.0 (bigsoundbank.com/licenses.html; sound page: "CC0 (public domain): Free and royalty-free")
+"Water Blop #2" by BigSoundBank (bigsoundbank.com), https://bigsoundbank.com/water-blop-2-s3428.html, CC0 1.0 (bigsoundbank.com/licenses.html; sound page: "CC0 (public domain): Free and royalty-free")
+"Water Blop #3" by BigSoundBank (bigsoundbank.com), https://bigsoundbank.com/water-blop-3-s3429.html, CC0 1.0 (bigsoundbank.com/licenses.html; sound page: "CC0 (public domain): Free and royalty-free")
+splash/plunge
+"Tiny Splash (by dslrguide)" by dslrguide, https://freesound.org/people/dslrguide/sounds/321490, CC0 1.0 (Openverse API license field "cc0" 1.0 for the Freesound page; preview MP3)
+"Splash-eau-goudron1.wav (by rombart)" by rombart, https://freesound.org/people/rombart/sounds/186748, CC0 1.0 (Openverse API license field "cc0" 1.0 for the Freesound page; preview MP3)
+person/fall
+"Body fall #4" by BigSoundBank (bigsoundbank.com), https://bigsoundbank.com/body-fall-4-s2455.html, CC0 1.0 (bigsoundbank.com/licenses.html; sound page: "CC0 (public domain): Free and royalty-free")
+"Body fall #5" by BigSoundBank (bigsoundbank.com), https://bigsoundbank.com/body-fall-5-s2456.html, CC0 1.0 (bigsoundbank.com/licenses.html; sound page: "CC0 (public domain): Free and royalty-free")
+cloth/rustle
+"rpg-audio/cloth1" by Kenney (kenney.nl), https://kenney.nl/assets/rpg-audio, CC0 1.0 (kenney.nl asset page and the pack License.txt)
+"rpg-audio/cloth2" by Kenney (kenney.nl), https://kenney.nl/assets/rpg-audio, CC0 1.0 (kenney.nl asset page and the pack License.txt)
+"rpg-audio/clothBelt2" by Kenney (kenney.nl), https://kenney.nl/assets/rpg-audio, CC0 1.0 (kenney.nl asset page and the pack License.txt)
+break/rock
+계산으로 만든 효과음
+step/tile
+"R10-05-Footsteps on Hard Tile Floor.wav" by craigsmith, https://freesound.org/people/craigsmith/sounds/480592/, CC0 1.0 (public domain)
+"Footsteps, Tile, Male Sneakers, Slow Pace.wav" by SpliceSound, https://freesound.org/people/SpliceSound/sounds/170506, CC0 1.0 (public domain dedication)
+step/lawn
+"impact-sounds/footstep_grass_001" by Kenney (kenney.nl), https://kenney.nl/assets/impact-sounds, CC0 1.0 (kenney.nl asset page and the pack License.txt)
+step/floorboard
+"Man Footsteps on the Wooden Floor" by BigSoundBank (bigsoundbank.com), https://bigsoundbank.com/man-footsteps-on-the-wooden-floor-s0165.html, CC0 1.0 (bigsoundbank.com/licenses.html; sound page: "CC0 (public domain): Free and royalty-free")
+"feet (slipper on floor)" by BigSoundBank (bigsoundbank.com), https://bigsoundbank.com/feet-slipper-on-floor-s0373.html, CC0 1.0 (bigsoundbank.com/licenses.html; sound page: "CC0 (public domain): Free and royalty-free")
+step/puddle
+"Shoes in the Water" by BigSoundBank (bigsoundbank.com), https://bigsoundbank.com/shoes-in-the-water-s0690.html, CC0 1.0 (bigsoundbank.com/licenses.html; sound page: "CC0 (public domain): Free and royalty-free")
