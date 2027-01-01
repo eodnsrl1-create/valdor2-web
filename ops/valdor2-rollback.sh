@@ -26,12 +26,35 @@ echo "저장을 $PICK 때로 되돌립니다. 그 뒤에 모두가 한 일(물�
 printf '정말 하려면 yes를 적고 엔터: '; IFS= read -r YES || true; [ "$YES" = yes ] || { echo "그만두었습니다. 바뀐 것 없음"; exit 1; }
 mkdir "$LOCK" 2>/dev/null || { echo "갱신이 돌고 있습니다. 아니라면: sudo rmdir $LOCK"; exit 75; }
 trap 'rmdir "$LOCK"' EXIT
-docker stop -t 20 $NAME >/dev/null
-# 지금 저장은 지우지 않고 옮겨 둔다. -wal을 남긴 채 본 파일만 바꾸면 두 저장이 섞여 깨진다
-OUT="$LOG/db_backup/$(date +%Y%m%d_%H%M%S)_before_restore"; mkdir -p "$OUT"
-for x in '' -wal -shm; do if [ -e "$D/valdor2.sqlite$x" ]; then mv "$D/valdor2.sqlite$x" "$OUT/"; fi; done
-back() { trap - EXIT INT TERM HUP; set +e; echo "되살리지 못했습니다. 원래 저장으로 돌려놓습니다"; docker stop -t 20 $NAME >/dev/null 2>&1; rm -f "$D"/valdor2.sqlite "$D"/valdor2.sqlite-wal "$D"/valdor2.sqlite-shm; cp -a "$OUT"/valdor2.sqlite* "$D/"; docker start $NAME >/dev/null; rmdir "$LOCK"; exit 1; }
+OUT="$LOG/db_backup/$(date +%Y%m%d_%H%M%S)_before_restore"; mkdir -p "$LOG/db_backup"; mkdir "$OUT"
+stop() {
+  running=$(docker inspect -f '{{.State.Running}}' "$NAME" 2>/dev/null) || running=
+  docker stop -t 20 $NAME >/dev/null || return $?
+  if [ "$running" = true ] && rc=$(docker inspect -f '{{.State.ExitCode}}' "$NAME" 2>/dev/null) && [ "$rc" -ne 0 ] 2>/dev/null; then
+    msg="서버가 마지막 저장을 마치지 못하고 꺼졌습니다. 끄기 직전에 한 일이 빠졌을 수 있습니다."
+    echo "$msg"; echo "$(date '+%F %T') $msg" >> "$LOG/update.log" || true
+  fi
+}
+phase=move
+back() {
+  trap - EXIT INT TERM HUP; set +e; ok=yes
+  if [ "$phase" = move ] || stop 2>/dev/null; then
+    echo "되살리지 못했습니다. 원래 저장으로 돌려놓습니다"
+    for x in '' -wal -shm; do
+      f="valdor2.sqlite$x"
+      if [ "$phase" = restore ]; then rm -f "$D/$f" || { ok=no; continue; }; fi
+      if [ -e "$OUT/$f" ] && [ ! -e "$D/$f" ]; then cp -a "$OUT/$f" "$D/" || ok=no; fi
+    done
+    if [ "$ok" = yes ]; then docker start $NAME >/dev/null; else echo "원래 저장을 다 돌려놓지 못해 서버를 켜지 않았습니다. 사본: $OUT"; fi
+  else echo "서버를 멈추지 못해 원래 저장을 돌려놓지 못했습니다. 원래 저장은 여기 있습니다: $OUT"
+  fi
+  rmdir "$LOCK"; exit 1
+}
 trap back EXIT INT TERM HUP
+stop
+# 지금 저장은 지우지 않고 옮겨 둔다. -wal을 남긴 채 본 파일만 바꾸면 두 저장이 섞여 깨진다
+for x in '' -wal -shm; do if [ -e "$D/valdor2.sqlite$x" ]; then mv "$D/valdor2.sqlite$x" "$OUT/"; fi; done
+phase=restore
 for x in '' -wal -shm; do if [ -e "$FROM$x" ]; then cp "$FROM$x" "$D/valdor2.sqlite$x"; chown 1000:1000 "$D/valdor2.sqlite$x"; fi; done
 docker start $NAME >/dev/null; i=0; ok=no
 while [ $i -lt "${V2_TRIES:-10}" ] && [ $ok = no ]; do i=$((i + 1)); sleep "$WAIT"; state=$(curl -fsS --max-time 3 "$URL" 2>/dev/null || true); case "$state" in *'"ok":true'*) ok=yes ;; esac; done
